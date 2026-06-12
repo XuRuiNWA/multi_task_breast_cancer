@@ -1,14 +1,14 @@
 model: # model hyper-parameters
-  architecture: MTnnUNet
+  architecture: MTUNetPlusPlus
   sequences: 1
-  width: 24
+  width: 32
   deep_supervision: True
 
 optimizer:
   opt: Adam
   lr: 0.0001
   scheduler: plateau
-  patience: 20
+  patience: 15
   min_lr: 1e-6
   decrease_factor: 0.5
   t_max: 40
@@ -20,33 +20,33 @@ loss:
 
 training:
   debug: False
-  seed: 1993
+  seed: 42
   epochs: 200
   max_patience: 50
   CV: 4
   cuda_benchmark: False
-  alpha: 0.35
+  alpha: 0.85
   threshold_postprocessing: 0
   overlap_seg_based_on_class: True
   overlap_class_based_on_seg: True
 
 data:
   semantic_segmentation: False
-  input_img: Datasets/Dataset_BUSI_with_GT_postprocessed_128_uniques
+  input_img: /home/xr/SSD/xrtest/multi_task_breast_cancer/data/Curated_BUSI_128
   batch_size: 2
   train_size: 0.8
   classes: [benign, malignant, normal]
   classes_weighted: null
-  use_duplicated_to_train: False
-  remove_outliers: False
+  use_duplicated_to_train: True
+  remove_outliers: True
   oversampling: True
   augmentation:
-    CLAHE: False
-    SOBEL: False
-    brightness_brighter: False
-    brightness_darker: False
-    contrast_high: False
-    contrast_low: False
+    CLAHE: True
+    SOBEL: True
+    brightness_brighter: True
+    brightness_darker: True
+    contrast_high: True
+    contrast_low: True
   transforms:
     horizontal_flip: .5
     vertical_flip: .5

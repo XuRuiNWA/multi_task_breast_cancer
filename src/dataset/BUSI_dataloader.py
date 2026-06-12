@@ -321,8 +321,11 @@ def deterministic_oversampling(mapping_df):
 
     def compute_scaling_factor(mapping_df):
         data = mapping_df["class"].value_counts(normalize=True).reset_index()
-        data["scaling_factor"] = round(1 / data["class"], 0).astype(int)
-        return dict(zip(data['index'], data["scaling_factor"]))
+        # The proportion column name varies across pandas versions ("proportion" in 2.x, "class" in 1.x)
+        proportion_col = data.columns[1]
+        data["scaling_factor"] = round(1 / data[proportion_col], 0).astype(int)
+        class_col = data.columns[0]
+        return dict(zip(data[class_col], data["scaling_factor"]))
 
     scaling_factor = compute_scaling_factor(mapping_df)
 

@@ -112,7 +112,7 @@ def save_segmentation_results(path: str):
         results.append(df)
 
     df = pd.concat(results)
-    df_grouped = df.drop(columns="patient_id").groupby('fold').mean().reset_index().drop(columns='fold').T
+    df_grouped = df.drop(columns=["patient_id", "class"]).groupby('fold').mean().reset_index().drop(columns='fold').T
     df_grouped.columns = [f"fold {c}" for c in df_grouped.columns]
     df_grouped["mean"] = df_grouped.mean(axis=1)
     df_grouped["std"] = df_grouped.std(axis=1)

@@ -236,18 +236,23 @@ def jaccard_index(tp: float, fp: float, fn: float, gt: np.ndarray, seg: np.ndarr
 
 
 def haussdorf_distance(gt: np.ndarray, seg: np.ndarray) -> float:
-    try:
-        gt = np.asarray(gt, dtype=bool)[0, 0, :, :]
-        seg = np.asarray(seg, dtype=bool)[0, 0, :, :]
-    except:
-        pass
+    # Squeeze out leading singleton dimensions (e.g., 1*C*H*W -> H*W)
+    gt = np.asarray(gt, dtype=bool)
+    seg = np.asarray(seg, dtype=bool)
+    while gt.ndim > 2:
+        gt = gt.squeeze(axis=0)
+    while seg.ndim > 2:
+        seg = seg.squeeze(axis=0)
 
     if np.sum(gt) == 0 and np.sum(seg) == 0:
         hd = 0
-    if (np.sum(gt) == 0 and np.sum(seg) != 0) | (np.sum(gt) != 0 and np.sum(seg) == 0):
+    elif (np.sum(gt) == 0 and np.sum(seg) != 0) or (np.sum(gt) != 0 and np.sum(seg) == 0):
         hd = np.nan
     else:
-        hd = max(directed_hausdorff(seg, gt)[0], directed_hausdorff(gt, seg)[0])
+        # Extract foreground pixel coordinates for directed_hausdorff
+        gt_coords = np.argwhere(gt)
+        seg_coords = np.argwhere(seg)
+        hd = max(directed_hausdorff(seg_coords, gt_coords)[0], directed_hausdorff(gt_coords, seg_coords)[0])
 
     return hd
 

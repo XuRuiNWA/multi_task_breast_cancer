@@ -299,7 +299,7 @@ for n, (training_loader, validation_loader, test_loader) in enumerate(zip(train_
         test_results_segmentation, test_results_classification = inference_multitask_binary_classification_segmentation(model=model, test_loader=test_loader, path=f"{run_path}/fold_{n}/", device=dev)
     else:
         test_results_segmentation, test_results_classification = inference_multitask_multiclass_classification_segmentation(model=model, test_loader=test_loader, path=f"{run_path}/fold_{n}/", device=dev, threshold=config_training["threshold_postprocessing"], overlap_seg_based_on_class=config_training["overlap_seg_based_on_class"], overlap_class_based_on_seg=config_training["overlap_class_based_on_seg"])
-    logging.info(f"Segmentation metric:\n\n{test_results_segmentation.mean()}\n")
+    logging.info(f"Segmentation metric:\n\n{test_results_segmentation.mean(numeric_only=True)}\n")
 
     # classification metrics
     if len(config_data['classes']) <= 2:

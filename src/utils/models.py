@@ -89,7 +89,7 @@ def inference_binary_segmentation(
         # getting metrics
         metrics = calculate_metrics(test_masks, test_outputs, patient_id)
         metrics['class'] = label
-        results = results.append(metrics, ignore_index=True)
+        results = pd.concat([results, pd.DataFrame([metrics])], ignore_index=True)
 
         # saving segmentation
         save_binary_segmentation(seg=test_outputs, path=f"{path}/segs/{label}_{patient_id}_seg.png")
@@ -162,7 +162,7 @@ def inference_multilabel_segmentation(
             metrics = calculate_metrics_multiclass_segmentation(test_masks, test_outputs, patient_id)
         metrics['class'] = label
         metrics['predicted_class'] = predicted_class
-        results = results.append(metrics, ignore_index=True)
+        results = pd.concat([results, pd.DataFrame([metrics])], ignore_index=True)
 
         # saving segmentation
         save_multilabel_segmentation(seg=test_outputs, path=f"{path}/segs/{label}_{patient_id}_seg.png")
@@ -229,7 +229,7 @@ def inference_multitask_binary_classification_segmentation(
         # getting metrics
         metrics = calculate_metrics(test_masks, test_outputs, patient_id)
         metrics['class'] = label
-        results = results.append(metrics, ignore_index=True)
+        results = pd.concat([results, pd.DataFrame([metrics])], ignore_index=True)
 
         # saving segmentation
         save_binary_segmentation(seg=test_outputs, path=f"{path}/segs/{label}_{patient_id}_seg.png")
@@ -334,7 +334,7 @@ def inference_multitask_multiclass_classification_segmentation(
         # getting metrics
         metrics = calculate_metrics(test_masks, test_outputs, patient_id)
         metrics['class'] = label
-        results = results.append(metrics, ignore_index=True)
+        results = pd.concat([results, pd.DataFrame([metrics])], ignore_index=True)
 
         # saving segmentation
         save_binary_segmentation(seg=test_outputs, path=f"{path}/segs/{label}_{patient_id}_seg.png")
